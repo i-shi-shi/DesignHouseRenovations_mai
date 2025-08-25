@@ -1,0 +1,1833 @@
+@charset "utf-8";
+body {
+  font-family: 'NotoSansJP',sans-serif;
+  background: linear-gradient(to bottom, #ffffff, #b9b8d1);
+  /* background-color: #ffffff; */
+  color: #333333;
+  /* max-width: 1366px; */
+  width: 100%; /* 固定幅からレスポンシブ対応へ変更 ▲ */
+  margin: 0;
+  padding: 0;
+}
+
+/* ヘッダー */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1318px;
+  /* width: 100%; */
+  min-height: 32.85px;
+  margin: 24px auto;
+  /* margin: 24px; */
+/* ハンバーガー、ヘッダー内にボタンを正しく表示させるための調整 */
+  position: relative; /* 追加：ボタンの絶対配置の基準にする */
+}
+
+
+h1 {
+  font-size: 30px;
+  color:#b71b26;
+  font-weight: bold;
+  font-style: italic;
+  width: 400px;
+  height: 32.85px;
+  filter: drop-shadow(10px 10px #cccccc);
+}
+
+.nav-menu ul {
+  font-family: 'NotoSerifJP',serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width:629px;
+  height: 100%;
+
+}
+
+.nav-menu li {
+  list-style: none; /* リストのマークを消す */
+  font-size: 16px;
+  font-weight: 500;
+} 
+
+img {
+ width: 1366px;
+ /* max-width: 1366px;▲画像の最大幅制限 */
+ height: 545px;/* ▲縦横比保持のため残す */
+ display: block;
+ margin: 20px auto 0 ; /* ▲中央寄せ */
+ object-fit: cover;
+}
+
+
+
+.nav-menu a {
+  display: inline-block;
+  padding: 8px 15px;
+  color: #333333;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background-color 0.6s ease, color 0.3s ease;
+}
+
+.nav-menu a:hover {
+  background-color: rgba(200, 200, 200, 0.3);
+  color: #000;
+}
+
+
+
+
+
+
+/* ▼ここからハンバーガーメニュー用の追加CSS */
+
+
+
+/* ヘッダー内にボタンを正しく表示させるための調整 */
+/*  上のへーだーに統合させる
+.site-header {
+  position: relative; 
+  display: flex;
+  justify-content: space-between;
+  max-width: 1318px;
+  width: 100%;
+  margin: 24px;
+} */
+
+/* ハンバーガーボタンの基本スタイル（ヘッダー内右上に固定） */
+.hamburger-overlay {
+  position: relative;
+  text-align: right;
+  margin-right: 12px;
+  z-index: 1000; /* ナビより前面 */
+  width: 31px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ハンバーガーの三本線部分 */
+.hamburger-overlay__line {
+  position: absolute;
+  left: 0px; /* 変更：幅を狭めたため調整 */
+  top: 0px;
+  width: 26px;
+  height: 2px;
+  background-color: #b71b26;
+  transition: all 0.6s;
+}
+
+/* 三本線の上下位置*/
+.hamburger-overlay__line:nth-of-type(1) { top: 0px; }
+.hamburger-overlay__line:nth-of-type(2) { top: 9px; }
+.hamburger-overlay__line:nth-of-type(3) { top: 18px; }
+
+/* ハンバーガーボタンがactiveの時（三本線が×に変形） */
+.hamburger-overlay.active .hamburger-overlay__line {
+  background-color: #fff;
+}
+
+.hamburger-overlay.active .hamburger-overlay__line:nth-of-type(1) {
+  transform: translateY(9px) rotate(-45deg);
+}
+.hamburger-overlay.active .hamburger-overlay__line:nth-of-type(2) {
+  opacity: 0;
+}
+.hamburger-overlay.active .hamburger-overlay__line:nth-of-type(3) {
+  transform: translateY(-9px) rotate(45deg);
+}
+
+/* オーバーレイ全体の背景と動き */
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 375px;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.6s;
+  z-index: 900;
+  overflow-x: hidden; /* 追加：画面横スクロール防止 */
+  display: flex; /* 追加：中央寄せ用 */
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+
+}
+
+/* オーバーレイがactiveの時、表示状態に */
+.nav-overlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.nav-overlay__content {
+  width: 375px;
+  text-align: center;
+}
+
+/* メニューリストのスタイル */
+.nav-overlay__list {
+  width: 375px;
+  margin: 0 auto 375px;
+  padding: 0;
+  list-style: none;
+}
+
+/* メニュー項目の初期状態 */
+.nav-overlay__item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s;
+  margin-bottom: 20px; /* 追加：間隔調整 */
+}
+
+/* メニューがactive時、項目を順番に表示 */
+.nav-overlay.active .nav-overlay__item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-overlay.active .nav-overlay__item:nth-child(1) { transition-delay: 0.1s; }
+.nav-overlay.active .nav-overlay__item:nth-child(2) { transition-delay: 0.2s; }
+.nav-overlay.active .nav-overlay__item:nth-child(3) { transition-delay: 0.3s; }
+.nav-overlay.active .nav-overlay__item:nth-child(4) { transition-delay: 0.4s; }
+
+/* メニューリンクの基本スタイル */
+.nav-overlay__link {
+  display: inline-block;
+  padding: 10px; 
+  color: #fff;
+  font-size: 20px; 
+  font-family: 'NotoSerifJP',serif;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+/* メニューリンクのホバー時 */
+.nav-overlay__link:hover {
+  color: #4a90e2;
+}
+/* ▲ここまでハンバーガーメニュー用の追加CSS */
+
+
+
+
+
+
+
+
+
+/* メイン */
+
+h2 {
+  font-size: 42px;
+  font-weight: bold;
+  font-family: 'NotoSerifJP',serif;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 0.1em; 
+  filter: drop-shadow(10px 10px #cccccc);
+}
+
+
+.komoji {
+  font-family: 'NotoSerifJP',serif;
+  font-size: 16px;
+ font-weight: 400; 
+  color: #223E69;
+  letter-spacing: 0.1em;
+  line-height: 16px;
+  display: flex;
+  align-items: center; /* 垂直中心 */
+  justify-content: center; 
+  margin-top: 16px;
+}
+
+.sen-hidari {
+  width: 60.5px;
+  transform: scaleX(13); /* 横に〇倍伸ばす */
+}
+
+.sen-migi {
+  width: 60.5px;
+  transform: scaleX(13); /* 横に〇倍伸ばす */
+  margin-left: 11px;
+}
+
+
+
+
+
+
+
+/* コンセプト　section */
+.conceptSec {
+  max-width: 1020px;
+  width: 100%;
+  margin: 160px auto;
+}
+
+h3 {
+  font-size: 28px;
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: 0.1em;
+  line-height: 28px;
+  margin-top: 48px;
+}
+
+.concept-p {
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  line-height: 3.2;
+  margin-top: 24px;
+}
+
+.selection-setumei {
+  margin-top: 24px;
+  letter-spacing: 0.1em;
+  max-width: 1020px;
+  width: 100%;
+  height: 64px;
+  line-height: 32px;
+}
+
+
+
+
+/* サービス　section */
+.serviceSec {
+  max-width: 1020px;
+  width: 100%;
+  height: 473px;
+  margin: 0px auto 208px;
+}
+
+.service-point img{
+  width: 300px;
+  height: 211px;
+  border-radius: 2%;
+}
+
+.service-iroiro {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 48px;
+  max-width: 1020px;
+  width: 100%;
+}
+
+h4 {
+  font-size: 24px;
+  font-family: 'NotoSerifJP',serif; 
+  text-align: center;
+  margin-top: 15px;
+}
+
+.service-point p {
+  width: 300px;
+  height: 48px;
+  font-size: 16px;
+  margin-top: 16px;
+  line-height: 24px;
+  letter-spacing: 0.1em;
+}
+
+.service-point a {
+  font-size: 16px;
+  display: block;
+  text-align: right;
+  margin-top: 16px;
+  height: 21px;
+}
+
+a.more::after {/* ▶を環境依存を使わずに表示する、moreの後ろにつけたいのでafter */
+  content: "\25B6"; /* ▶ のUnicode */
+  display: inline-block;
+  margin-left: 0.3em; /* テキストとの間隔 */
+  font-size: 10px;/* ▶だけ小さくするからafterのこっちに入れる */
+}
+
+a.more {
+  text-decoration: none;  /* 下線を消す */
+  color: inherit;         /* 親要素と同じ文字色にする */
+  /* padding: 8px 15px; */
+  color: #333333;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background-color 0.6s ease, color 0.3s ease;
+}
+
+a.more:hover {
+  background-color: rgba(200, 200, 200, 0.3);
+  color: #000;
+}
+
+
+
+
+
+/* フロー section */
+.flowSec {
+  max-width: 1366px;
+  width: 100%;
+  height: 498px; 
+  background-color: rgba(34, 62, 105, 0.05);
+  margin: 160px auto 0;
+  border-radius: 2%;
+}
+
+.flowSec {
+  margin-top: 160px;
+}
+
+.flow-order {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  padding: 0; 
+  color: #ffffff;
+  /* circle用に打ち込んでいたもの以下統合 */
+  max-width: 920px;
+  width: 100%;
+  height: 280px;
+  margin: 48px auto;
+}
+
+
+/* li.arrow にflexを指定する */
+.flow-order li.arrow {
+  flex: 1;
+  position: relative; /* 必要なら */
+}
+
+.flow-order span.arrow {
+  position: relative;
+  top: -60%;
+  text-align: center;
+  display: block;
+  right: -78px;
+  transform: rotate(90deg) scaleY(0.6);
+  font-size: 60px;
+  color: #B71B26;
+}
+/* HTMLを触らずにCSSでcolor設定。:nth-child(n)を使って「親の中でn番目の子要素を選択」 */
+.flow-order li.arrow:nth-child(1) span.arrow {
+  color: rgba(183, 27, 38, 0.6);  /* 不透明度60% */
+}
+.flow-order li.arrow:nth-child(2) span.arrow {
+  color: rgba(183, 27, 38, 0.7);
+}
+.flow-order li.arrow:nth-child(3) span.arrow {
+  color: rgba(183, 27, 38, 0.8);
+}
+.flow-order li.arrow:nth-child(4) span.arrow {
+  color: rgba(183, 27, 38, 0.9);
+}
+
+
+
+
+
+
+
+/* 
+.flow-order li.arrow::before {
+  content: "▶";
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%) scaleY(1.8); /* 縦方向に自分の高さの半分分を上に一時的にずらす　縦に引き延ばす */
+  /* transformは各順番が大事！この順番に書かないと中央揃えの基準が拡大後になってズレてしまう */
+  /* font-size: 40px;
+  color: #B71B26;
+}
+
+.flow-order li.arrow:last-child::before {
+  content: none;
+}
+ */
+
+.circle {
+  width: 60px;
+  height: 280px;
+  border-radius: 50px;
+  background: #333333;
+  margin: 0 auto;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  /* font-weight: 500; */
+}
+
+
+/* ふたつあるので上に統合
+.flow-order {
+  padding-top: 0;
+  max-width: 920px;
+  width: 100%;
+  height: 280px;
+  margin: 48px auto;
+  justify-content: space-between;
+} */
+
+.flowSec span {
+  color: #B71B26;
+}
+
+
+
+
+
+/* Q＆A section */
+
+.qaSec {
+  max-width: 1019px;
+  width: 100%;
+  height: 430px;
+  margin: 160px auto 0;
+}
+
+
+.qa-1 {
+  font-size: 20px;
+  margin-top: 48px;
+}
+
+
+
+.answer {
+  line-height: 30px;
+  letter-spacing: 0.1em;
+  margin-top: 16px;
+  /* 分けられてない…なんでだろう */
+}
+
+.q {
+  width: 52px;
+  height: 52px;
+  border-radius: 50px;
+  background: #333333;
+  color: #ffffff;
+  align-items: center;
+  font-size: 34px;
+  font-weight: bold;
+  font-family: 'NotoSerifJP',serif;
+  text-transform: uppercase;
+  display: inline-block;
+  text-align: center;
+  margin-right: 8px;
+  padding: 3px 0 0 3px;
+}
+
+.an {
+  width: 52px;
+  height: 52px;
+  border-radius: 50px;
+  background: #b71b26;
+  color: #ffffff;
+  align-items: center;
+  font-size: 34px;
+  font-weight: bold;
+  font-family: 'NotoSerifJP',serif;
+  text-transform: uppercase;
+  display: inline-block;
+  text-align: center;
+  margin-right: 8px;
+  padding: 8px 0 0 8px;
+}
+
+.question {
+    display: flex;
+  }
+
+  .answer {
+    display: flex;
+  }
+
+  .bunsyo {
+    width: 960px;
+    padding: 10px 0 0 0;
+  }
+
+
+
+
+
+
+/* コンタクトフォーム　section */
+.contactSec {
+  max-width: 1366px;
+  width: 100%;
+  height: 1218px;
+  margin: 0 auto;
+  background-color: rgba(34, 62, 105, 0.15);
+  margin-top: 160px;
+  border-radius: 2%; 
+}
+
+.section-title1 {
+  padding-top: 47px;
+}
+
+.contact-form { 
+  background-color: rgba(255, 255, 255, 0.5);
+  max-width: 1020px; 
+  width: 100%;
+  height: 1000px;
+  margin: 47px auto;
+  padding-top: 22px;
+  border-radius: 2%;
+}
+
+.migibotan {
+    font-size: 20px;
+    width: 225px;
+    height: 24px;
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/* 入力欄の共通スタイル（サイズ固定・枠なし） */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  padding: 0;
+  border: none; /* ← デザインに合わせて枠線なし */
+  background-color: #ffffff;
+  box-sizing: border-box;/* ← 枠含めてサイズ維持 */
+  transition: background-color 0.3s ease; /* ← 色のみ変化 */
+  padding: 4px 8px ;/* 入力フォームの前の空白 */
+}
+
+/* フォーカス時：色のみ変化 */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+textarea:focus {
+  background-color: #f0f8ff; /* ← 追加：フォーカス時の背景色 */
+  outline: none; /* ← 追加：青いデフォルト枠を除去 */
+}
+
+/* バリデーションエラー表示（フォーカス時のみ） */
+input[type="text"]:focus:invalid,
+input[type="email"]:focus:invalid,
+input[type="tel"]:focus:invalid,
+textarea:invalid {
+  background-color: #ffe6e6; /* ← エラー時：薄い赤背景 */
+}
+
+
+input[type="radio"]{
+  width: 24px;
+  height: 24px;
+}
+
+input[type="text"]{
+  width: 332px;
+  height: 52px;
+}
+
+input[type="email"] {
+  max-width: 664px;
+  width: 100%;
+  height: 52px;
+}
+
+input[type="tel"] {
+  width: 332px;
+  height: 52px;
+  resize: none;
+  /* ↓ 数字のみ表示キーボード対応はHTMLで inputmode, pattern を指定 */
+}
+
+textarea {
+  max-width: 664px;
+  width: 100%;
+  height: 208px;
+  resize: none; 
+    /* ↓ 日本語入力優先モード */
+  ime-mode: active; /* ※一部ブラウザ向け */
+
+/* 日本語に設定しても、結局郵便番号やメアドのとこの後はまたローマ字うちになってる*/
+}
+
+
+
+div.sitakesu {
+  margin-bottom: 0;
+}
+
+input.jyusyo {
+  /* 詳細度を強くして反映されるようにする。CSS側にだけinput.を付ければOK */
+max-width: 222px;
+width: 100%;
+height: 52px;
+}
+
+input.jyusyo2 {
+  max-width: 664px;
+  width: 100%;
+  height: 52px;
+  margin-top: 8px;
+}
+
+.form-group {
+  justify-content: center; /* 横並びを中央に揃える */
+  display: flex;
+  align-items: center;
+  /* height: 52px; */
+  font-size: 20px;
+  margin: 24px 0 24px 0;
+}
+
+.form-group2 {
+  justify-content: center; /* 横並びを中央に揃える */
+  display: flex;
+  align-items: center;
+  /* height: 52px; */
+  font-size: 20px;
+  margin: 24px 0 24px 0;
+}
+
+.hidari {
+  font-size: 20px;
+  text-align: right;
+  width: 300px;
+  font-weight: bold;
+}
+
+.migi {
+   text-align: left;
+   max-width: 664px;
+   width: 100%;
+   border: none;
+}
+
+
+.kuhaku {
+ margin: 41px;
+}
+
+textarea {
+  border: 0;
+  height: 208px;
+  max-width: 664px;
+  width: 100%;
+}
+
+.top-align {
+  align-self: flex-start;
+  /* padding-top: 8px; /* 必要なら微調整 */
+}
+
+.hissu {
+  background: #B71B26;
+  color: white;
+  font-size: 16px;
+  padding: 3px 11px;
+  border-radius: 9px;
+  margin: 0 11px;
+  width: 58px;
+  height: 24px;
+}
+
+/* 送信ボタン全体の囲い */
+.submitBtn {
+  display: flex;
+  justify-content: center;
+}
+
+/* サブミットボタン本体 */
+.submit-button {
+  background-color: #333333;
+  color: white;
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  width: 300px;
+  height: 68px;
+  margin-top: 48px;
+  margin-bottom: 48px;
+  /* display: inline-block; */
+  text-align: center;
+  font-family: 'NotoSerifJP', serif;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  border-radius: 2%;
+}
+
+/* ホバー時に背景色を変更 */
+.submitBtn .submit-button:hover {
+  background-color: gray; 
+}
+
+/* ボタン内の▶マーク */
+.submit-button .arrow {
+  display: inline-block;
+  transform: rotate(90deg) scaleY(0.6);
+  font-size: 0.8em;
+  margin-left: 0.5em;
+}
+
+.irasuto {
+  position: relative;
+}
+
+.irasuto img {
+  width: 150px;
+  height: 150px;
+  position: absolute;
+  top: 59px;
+  right: 1133px;
+  mix-blend-mode: darken;
+}
+
+
+
+/* 
+.submitBtn input[type="submit"] {
+  background-color: #333333;
+  color: white;
+  font-size: 20px;
+  width: 300px;
+  height: 68px;
+  margin-top: 48px;
+  margin-bottom: 48px;
+  display: inline-block;
+  text-align: center;  
+  font-family: 'NotoSerifJP',serif;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.submitBtn input[type="submit"]:hover {
+  background-color: #333333;
+} 
+
+.submitBtn {
+  display: flex;
+  justify-content: center;
+}
+ */
+
+
+
+
+
+/* フッター　section */
+footer {
+  position: relative;
+  max-width: 1366px;
+  width: 100%;
+  height: 62px;
+  background-color: #333;
+  color: #fff;
+  font-size: 14px;
+  font-family: 'NotoSerifJP', serif;
+  text-align: center;
+  padding: 24px 0 24px 0;
+  margin: 219px auto 0;
+}
+
+.page-top {
+  position: fixed; /* 変更：スクロールしても画面右下に固定 */ 
+  bottom: 63px;     /* 画面下から24px　←　合わなかったので微調整 */          
+   /* 中央寄せされた max-width:1366px に合わせて右端から配置する */ 
+  left: calc(50% + 598px); /* 1366 ÷ 2 = 683 → 余白分だけ少し内側へ（約25px引いて）←　合わなかったので微調整*/ 
+  /* position: absolute; */
+  /* top: -60px; */
+  /* right: 24px; */
+  background-color: #333333;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  z-index: 1000;     /* 追加：他の要素の下に隠れないように */
+  border-radius: 30%;
+}
+
+.yajirusi::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  transform: rotate(45deg);
+}
+
+.yajirusi {
+  transform: scalex(0.9);
+  padding-top: 15px;
+}
+
+.page-top:hover {
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  background-color: gray;
+  color: #ffffff;
+}
+
+.hamburger-overlay { /* ハンバーガーメニューを消す */
+  display: none;
+}
+
+
+
+
+
+
+/* ＿＿＿＿スマホへ＿＿＿＿＿ */
+
+
+@media screen and (max-width: 768px) {
+
+  .hamburger-overlay {  /* スマホへハンバーガーメニューを表示させる */
+    display: block;
+  }
+
+  .nav-menu{ /* ナビメニューを消す */
+    display: none;
+  }
+
+  h1 {
+    filter: drop-shadow(5px 5px #cccccc);
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: bold;
+    width: 375px;
+    /* height: 28px; */
+    margin: 0 auto;
+    filter: drop-shadow(5px 5px #cccccc);
+  }
+
+  .komoji {
+    font-size: 12px;
+    width: 375px;
+    height: 12px;
+    margin: 8px auto 0;
+  }
+
+  .sen-migi{
+    margin-left: 3px;
+  }
+
+
+  /* ヘッダー */
+  .site-header {
+    margin: 0 ;
+    width: 375px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .logo {
+    font-size: 18px;
+    width: 240px;
+    display: flex;
+    align-items: center;
+    margin-left: 12px;
+  }
+
+  .gazou{
+    width: 375px;
+    height: 480px;
+    overflow: hidden;
+  }
+
+  .gazou img {
+  width: 840px;
+  margin: 0;
+  transform: translate(-244px,-52px );
+  /* height: 480px; */
+  /* display: block; */
+  /* margin: 0;  */
+  /* object-fit: cover; 少し引きすぎ */
+  }
+
+
+
+/* コンセプトsection */
+  .conceptSec {
+    width: 375px;
+    height: 220px;
+    margin: 48px auto;
+  }
+
+  h3 {
+    font-size: 19px;
+    width: 240px;
+    height: 20px;
+    margin: 24px auto 0;
+    line-height: 12px;
+  }
+  
+
+
+  .selection-setumei{
+    font-size: 14px;
+    width: 351px;
+    height: 112px;
+    margin: 16px auto 0;
+    line-height: 28px;
+    letter-spacing: 0.1em;
+  }
+
+
+  /* サービスsection */
+  .service-iroiro {
+    flex-direction: column; /* ▲横並び → 縦並びに */
+    align-items: center;     /* ▲中央寄せ（必要に応じて） */
+    margin-top: 0 ;
+  }
+
+  .service-point {
+  height: auto;
+  }
+
+  .serviceSec, .flowSec, .qaSec, .contactSec{
+    margin-top: 80px;
+  }
+
+  .serviceSec {
+    width: 351px;
+    height: 1207px;
+    margin: 80px 12px;
+    display: flex;
+    flex-direction: column; /* 縦方向に並べる */
+    justify-content: space-between; /* 上下に均等配置（間隔あり） */
+    height: 100%; /* または指定した高さ */
+  }
+
+
+  .service-point img {
+    width: 351px;
+    height: 246px;
+    margin-top: 24px;
+  }
+
+  h4 {
+    font-size: 20px;
+    font-family: 'NotoSerifJP',serif; 
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .service-point p {
+    width: 351px;
+    height: 42px;
+    font-size: 14px;
+    margin-top: 8px;
+    line-height: 21px;
+    letter-spacing: 0.1em;
+  }
+
+  .service-point a {
+    font-size: 14px;
+    display: block;
+    text-align: right;
+    margin-top: 8px;
+  }
+
+  a.more::after {/* ▶を環境依存を使わずに表示する、moreの後ろにつけたいのでafter */
+    content: "\25B6"; /* ▶ のUnicode */
+    display: inline-block;
+    margin-left: 0.3em; /* テキストとの間隔 */
+    font-size: 8px;/* ▶だけ小さくするからafterのこっちに入れる */
+  }
+
+  a.more {
+    padding: 8px 4.25px;
+  }
+
+
+
+
+  /* フローsection */
+  .flowSec {
+  width: 375px;
+  height: 456px; 
+  }
+
+  .flow-order {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    list-style: none;
+    padding: 0; 
+  /* circle用に打ち込んでいたもの以下統合 */
+    width: 300px;
+    height: 352px;
+    margin: 24px auto;
+    font-size: 16px;
+  }
+
+  /* li.arrow にflexを指定する */
+  .flow-order li.arrow {
+    flex: 0;
+    position: relative; /* 必要なら */
+  }
+
+  .flow-order span.arrow {
+    position: relative;
+    top: 0%;
+    text-align: center;
+    display: block;
+    transform: rotate(180deg) scaleY(0.6);
+    font-size: 32px;
+    right: 0 ;
+    height: 32px;
+  }
+
+  .circle {
+    width: 300px;
+    height: 32px;
+    border-radius: 50px;
+    margin: 0 auto;
+    writing-mode: horizontal-tb; 
+    /* display: block; */
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    /* font-weight: 500; */
+  }
+
+  .section-title1 {
+    padding-top: 16px;
+  }
+
+
+
+
+  /* Q＆A　section */
+  .qaSec {
+  width: 351px;
+  height: 421px;
+  margin: 80px auto 0;
+  }
+
+
+  .qa-1 {
+    font-size: 16px;
+    margin-top: 24px;
+    line-height: 24px;
+    letter-spacing: 0.1em;
+    /* margin-top: 24px; */
+  }
+
+  .answer {
+    line-height: 24px;
+    letter-spacing: 0.1em;
+    margin-top: 16px;
+  }
+
+  .q {
+    width: 36px;
+    height: 36px;
+    border-radius: 50px;
+    font-size: 20px;
+    margin-right: 8px;
+  }
+
+  .an {
+    width: 36px;
+    height: 36px;
+    border-radius: 50px;
+    font-size: 20px;
+    margin-right: 8px;
+    padding: 5px 0 0 5px;
+  }
+
+  .question {
+    display: flex;
+  }
+
+  .answer {
+    display: flex;
+  }
+
+  .bunsyo {
+    width: 308px;
+    padding: 5px 0 0 0;
+  }
+
+
+
+
+
+  /* コンタクトsection */
+  .contactSec {
+    width: 375px;
+    height: 912px;
+    margin: 80px auto 0;
+    background-color: rgba(34, 62, 105, 0.15);
+  }
+
+  .section-title1 {
+    padding-top: 6px;
+  }
+
+  .contact-form { 
+    background-color: rgba(255, 255, 255, 0); 
+    width: 375px; 
+    height: 912px;
+    margin: 0px auto;
+    padding-top: 0px;
+  }
+
+  .migibotan {
+    font-size: 14px;
+    width: 186px;
+    height: 16px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+
+  input[type="radio"]{
+    width: 16px;
+    height: 16px;
+    text-align: center;    
+  }
+
+  input[type="text"]{
+    width: 351px;
+    height: 30px;
+    text-align: center;
+  }
+
+  input[type="email"] {
+    width: 351px;
+    height: 30px;
+    text-align: center;    
+  }
+
+  input[type="tel"] {
+    width: 351px;
+    height: 30px;
+    text-align: center;    
+  }
+
+  textarea {
+    width: 351px;
+    height: 120px;
+    text-align: center;    
+  /* 日本語に設定しても、結局郵便番号やメアドのとこの後はまたローマ字うちになってる*/
+  }
+
+  input.jyusyo {
+  /* 詳細度を強くして反映されるようにする。CSS側にだけinput.を付ければOK */
+    width: 125px;
+    height: 30px;
+    text-align: left;
+  }
+
+  input.jyusyo2 {
+    width: 351px;
+    height: 30px;
+    text-align: center;
+    margin-top: 0;    
+  }
+
+  .form-group {
+    display: block;
+    font-size: 16px;
+    width: 375px;
+    margin: 24px 0 24px 0; /* ★inputとずれてる*/
+  }
+
+   .form-group2 {
+    display: block;
+    font-size: 16px;
+    width: 375px;
+    margin: 0; 
+  }
+
+
+  .hidari {
+    font-size: 16px;
+    width: 375px;
+    text-align: center;
+    font-weight: bold;
+    /* vertical-align: middle; */
+    /* ★必須との高さがあわあない、ｲﾝﾗｲﾝﾌﾞﾛｯｸにしたら間延びしたので消した */
+  }
+
+  .migi {
+    width: 351px;
+    /* height: 30px; */
+    margin: 8px auto 0;
+    border: none;
+  }
+
+  
+  .migibotan_radio {
+    width: 186px;
+    height: 16px;
+    display: flex;
+    justify-content: space-between;
+    margin: 16px auto;
+}
+
+  .kuhaku {
+    margin: 41px;
+  }
+
+  textarea {
+    border: 0;
+    height: 120px;
+    width: 351px;
+  }
+
+  .hissu {
+    font-size: 10px;
+    padding: 3px 9px 1px 10px;
+    border-radius: 8px;
+  /* margin: 0 11px; */
+    width: 40px;
+    height: 18px;
+  }
+
+  .top-align {
+    width: 375px;
+    margin: 24px auto 0;
+  }
+
+  .kuhaku {
+  margin: 0px;
+  }
+
+
+
+
+  /* サブミットボタン本体 */
+  .submit-button {
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    line-height: 16px;
+    width: 200px;
+    height: 48px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+  }
+
+  /* ボタン内の▶マーク */
+  .submit-button .arrow {
+    display: inline-block;
+    transform: rotate(90deg) scaleY(0.6);
+    font-size: 12px;
+    margin-left: 4px;
+  }
+
+  .irasuto img {
+  width: 60px;
+  height: 60px;
+  position: absolute;
+  top: -30px;
+  right: 303px;
+  mix-blend-mode: darken;
+}
+
+
+
+
+
+  /* フッターsection */
+  footer {
+    position: relative;
+    width: 375px;
+    height: 45px;
+    font-size: 12px;
+    padding: 16px 0 17px 0;
+    margin: 126px auto 0;
+  }
+
+/* .page-top { 
+  position: absolute; 
+  top: -45px; 
+  right: 12px;    
+  width: 46px;
+  height: 46px;
+} */
+
+
+.page-top {
+  position: fixed; /* 変更：スクロールしても画面右下に固定 */ 
+  bottom: 43px;     /* 画面下から24px　←　合わなかったので微調整 */          
+   /* 中央寄せされたパソコンへの設定を見ながら調整 */ 
+  left: calc(50% - 20px); /*画面を見ながら微調整*/ 
+  width: 46px;
+  height: 46px;
+  z-index: 1000;     /* 追加：他の要素の下に隠れないように */
+}
+/* ★固定配置、あとから表示される */
+
+
+
+
+.yajirusi::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  transform: rotate(45deg);
+}
+
+.yajirusi {
+  transform: scalex(0.9);
+  padding-top: 15px;
+}
+
+
+
+
+}
+
+  
+
+
+
+
+
+
+
+
+/* 【　やること　】 
+
+.contactのところ
+
+.footerの上に戻るボタンを固定する　fixde
+
+.★のところわからない
+
+
+
+
+
+
+
+/* 
+.submit-button {
+  background-color: #333333;
+  color: white;
+  font-size: 20px;
+  padding: 12px 32px;
+  font-family: 'NotoSerifJP', serif;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 300px;
+  height: 68px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.triangle-right {
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 14px solid white; 
+ } */
+
+
+
+
+
+/* 消えたので打ち直し
+.contactSec {
+  width: 1366px;
+  height: 1218px;
+  background-color: rgba(34, 62, 105, 0.15);
+  padding-top: 28px;
+}
+.contact-form {
+  width: 1020px;
+  height: 1000px;
+  background-color: rgba(34, 62, 105, 0.05);
+}
+/* 反映されない */
+/* 
+.contactSec p {
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 2;
+}
+.top-align {
+  align-self: flex-start;
+  padding-top: 8px; /* 必要なら微調整
+}
+ */
+
+
+
+
+/* 
+カピぞうウエディングをもとに最初に打ったもの
+
+nav ul {
+  font-family: 'NotoSerifJP',serif;
+  display: flex;
+  justify-content: space-between;
+}
+.header-logo {
+  color: #b71b26;
+  font-weight: bold;
+  font-style: italic;
+  font-size: 30px;
+  width: 50%;
+}
+.innerWrap {
+ display: flex;
+}
+nav {
+  width: 50%;
+  margin: 0 0 30px 75px ;
+}
+h2 {
+  font-size: 42px;
+  font-weight: bold;
+  font-family: 'NotoSerifJP',serif;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 0 0 ;
+  padding:  0 0 0 0 ;
+}
+i {
+  color: #223E69;
+  font-family: 'NotoSerifJP',sans-serif;
+  font-size: 16;
+  font-weight: regylar;
+  text-align: center;
+  margin: 0 0 0 0 ;
+}
+h3 {
+  font-size: 28;
+  font-weight: medium;
+  text-align: center;
+  font-family: 'NotoSansJP',sans-serif;
+  margin: 50px 0 0 0;
+}
+.concept {
+  margin: 50px 50px 50px 50px;
+  padding: 50px 50px 50px 50px;
+}
+.concept p {
+  margin:  50px 10% 0 10%;
+}
+.yokuribi {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 10% 0 10%;
+}
+*/
+
+
+
+
+/* 
+.innerWrap {
+  width: 1240px;
+  margin: 0 auto;
+  padding: 80px 20px 0;
+}
+main h2 {
+  text-align: center;
+  font-size: 60px;
+  letter-spacing: .05em;
+  margin-bottom: 80px;
+}
+header {
+  background: url(../images/hero.jpg) no-repeat right center/cover;
+}
+header .innerWrap {
+  height: 720px;
+  position: relative;
+}
+header h1 {
+  padding-top: 120px;
+}
+header .scroll {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 16px;
+}
+header .scroll img {
+  margin-top: 8px;
+}
+header nav {
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+}
+header nav ul {
+  display: flex;
+  justify-content: space-around;
+  width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+}
+header nav ul li a:hover {
+  text-decoration: underline;
+}
+.msgSec {
+  background-color: #fbfaf7;
+}
+.msgSec p {
+  text-align: center;
+  line-height: 1.75;
+  margin-bottom: 40px;
+}
+.msgSec p.illust {
+  margin-top: 80px;
+  margin-bottom: 0;
+  position: relative;
+}
+.msgSec p.illust::before {
+  content: url(../images/deco_left.png);
+  position: absolute;
+  left: 320px;
+  bottom: -30px;
+}
+.msgSec p.illust::after {
+  content: url(../images/deco_right.png);
+  position: absolute;
+  right: 320px;
+  bottom: -30px;
+}
+.dateSec {
+  background-color: #ffffff;
+  padding-bottom: 120px;
+}
+.dateSec .layoutWrap {
+  display: flex;
+}
+.dateSec .layoutWrap > p {
+  flex-basis: 735px;
+}
+.dateSec .layoutWrap > div {
+  flex-basis: 465px;
+  padding-top: 100px;
+}
+.dateSec .dateDetailSec {
+  font-size: 72px;
+  margin: 0 0 170px -100px;
+  background-color: #ffffff;
+  padding: 40px 64px;
+  line-height: 1.2;
+}
+.word1 {font-size: 50px;}
+.word2 {font-size: 40px;}
+.word3 {font-size: 60px;}
+.accessSec {
+  margin-left: 48px;
+}
+.accessSec h3 {
+  color: #cfafa3;
+  font-size: 55px;
+  letter-spacing: .05em;
+  margin-bottom: 8px;
+}
+.accessSec p {
+  line-height: 1.6;
+}
+.formSec {
+  background-color: #efe8d9;
+  padding-bottom: 60px;
+}
+form {
+  width: 600px;
+  margin: 0 auto;
+}
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  border: 1px solid #cccccc;
+  background-color: #ffffff;
+  width: 100%;
+  margin-top: 5px;
+  padding: 4px 8px;
+}
+input[type="radio"],
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  vertical-align: baseline;
+  margin-right: 4px;
+}
+.attendRadio {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.attendRadio label {
+  margin: 0 20px;
+  font-size: 24px;
+}
+.allergyCheck label {
+  margin-right: 24px;
+}
+select {
+  background: #ffffff url(../images/arrow.png) no-repeat 98% 50%/17px 10px;
+}
+textarea {
+  height: 148px;
+  margin-bottom: 30px;
+}
+form > p {
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+.submitBtn {
+  text-align: center;
+}
+input[type="submit"] {
+  background-color: #121212;
+  color: #ffffff;
+  padding: 18px 80px;
+}
+footer {
+  background-color: #c7887f;
+  color: #f3e9e5;
+  padding: 14px 10px 20px;
+  text-align: center;
+}
+.dateSec {
+  margin-bottom: 480px;
+}
+.dateSec::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: url(../images/bg.jpg) no-repeat center/cover;
+  z-index: -1;
+}
+input[type="submit"]:hover {
+  background-color: #c7887f;
+  margin-left: 20px;
+  transition-property: background-color,margin-left;
+  transition-duration: 300ms;
+  transition-timing-function: ease-in;
+  transition-delay: 0ms;
+}
+@keyframes scrollAnimation {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  50.1% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+header .scroll img {
+  animation-name: scrollAnimation;
+  animation-duration: 1.8s;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+@media screen and (max-width: 640px){
+  .dateSec .layoutWrap {
+    display: block;
+  }
+  .innerWrap,
+  header nav ul,
+  form {
+    width: 100%
+  }
+  header h1 img,
+  .msgSec p.illust img,
+  .dateSec .layoutWrap > p img {
+    width: 100%;
+  }
+  .msgSec p.illust::before {
+    left: -16px;
+    bottom: -80px;
+    transform: scale(0.7);
+  }
+  .msgSec p.illust::after {
+    right: -16px;
+    bottom: -80px;
+    transform: scale(0.7);
+  }
+  body {
+    font-size: 16px;
+  }
+  main h2 {
+    font-size: 44px;
+    margin-bottom: 60px;
+  }
+  header {
+    background: url(../images/hero_sp.jpg) no-repeat right top/cover;
+  }
+  header .innerWrap {
+    height: 90vh;
+  }
+  header h1 {
+    padding-top: 80px;
+  }
+  .msgSec p {
+    text-align: left;
+  }
+  .dateSec .dateDetailSec {
+    font-size: 36px;
+    margin: 0 0 0 25%;
+    padding: 20px 20px;
+  }
+  .word1 {font-size: 25px;}
+  .word2 {font-size: 20px;}
+  .word3 {font-size: 30px;}
+  .dateSec .layoutWrap > div {
+    padding-top: 0;
+    transform: translateY(-50px);
+  }
+  .accessSec h3 {
+    font-size: 44px;
+  }
+  .accessSec {
+    margin: 32px 0 0 32px;
+  }
+  .dateSec {
+    padding-bottom: 40px;
+    margin-bottom: 250px;
+  }
+}
+ */

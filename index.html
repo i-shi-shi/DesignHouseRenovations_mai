@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="common/reset.css">
+    <link rel="icon" href="images/color_mituba.svg" type="image/svg+xml">
+    <link rel="icon alternate" href="images/asiato.png" type="image/png">    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="h ttps://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Noto+Serif+JP:wght@200..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/style.css">
+    <title>Design House Renovations</title>
+  </head>
+
+  <body>
+    <div id="top"></div>
+    <header class="site-header">
+      <h1 class="logo">Design House Renovations</h1>
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="#conceptArea">コンセプト</a></li>
+          <li><a href="#serviceArea">サービス</a></li>
+          <li><a href="#flowArea">施工の流れ</a></li>
+          <li><a href="#qaArea">よくあるご質問</a></li>
+          <li><a href="#contactArea">お問い合わせ</a></li>
+        </ul>
+      </nav>
+
+
+       <!-- ハンバーガーボタン（クリックで開く） -->
+    <button class="hamburger-overlay" aria-label="メニュー" aria-controls="overlay-menu" aria-expanded="false">
+      <span class="hamburger-overlay__line"></span>
+      <span class="hamburger-overlay__line"></span>
+      <span class="hamburger-overlay__line"></span>
+    </button>
+
+
+        <!-- オーバーレイメニュー（ハンバーガーで開閉） -->
+    <nav id="overlay-menu" class="nav-overlay" aria-hidden="true">
+      <div class="nav-overlay__content">
+        <ul class="nav-overlay__list">
+          <li class="nav-overlay__item"><a href="#top" class="nav-overlay__link">ホーム</a></li>
+          <li class="nav-overlay__item"><a href="#serviceArea" class="nav-overlay__link">サービス</a></li>
+          <li class="nav-overlay__item"><a href="#flowArea" class="nav-overlay__link">施工の流れ</a></li>
+          <li class="nav-overlay__item"><a href="#qaArea" class="nav-overlay__link">よくあるご質問</a></li>
+          <li class="nav-overlay__item"><a href="#contactArea" class="nav-overlay__link">お問い合わせ</a></li>
+        </ul>
+      </div>
+    </nav>
+
+
+    
+
+
+    </header>
+    <!-- <section class="hero"> -->
+      <div class="gazou"><img src="images/hero2.jpg" alt="メイン写真"></div>
+    <!-- </section> -->
+
+
+    <!-- コンセプト -->
+    <section class="conceptSec" id="conceptArea">
+      <h2 class="section-title">concept<span class="komoji"><supan class="sen-hidari">-</supan>&nbsp;コンセプト&nbsp;<supan class="sen-migi">-</supan></span></h2>
+      <h3 class="section-subtitle">家族が笑顔になれる場所</h3>
+      <p class="selection-setumei">
+        家族が集う、温かく居心地の良い空間づくりを目指して、幅広い年代の方に安心して過ごしていただける空間づくりや、お手入れのしやすい素材を使用したリフォームをご提案いたします。
+      </p>
+    </section>
+
+
+
+    <!-- サービス -->
+    <section class="serviceSec" id="serviceArea">
+      <h2 class="section-title">service<span class="komoji"><supan class="sen-hidari">-</supan>&nbsp;サービス&nbsp;<supan class="sen-migi">-</supan></span></h2>
+      <div class="service-iroiro">
+        <div class="service-point">
+          <img src="images/list-1-img.jpg" alt="浴室">
+          <h4>浴室</h4>
+          <p>ご家族が一緒に入れる広めの浴槽や手すり等、安全性に配慮しています。</p>
+          <a href="" class="more">more</a>
+        </div>
+        <div class="service-point">
+          <img src="images/list-2-img.jpg" alt="リビング">
+          <h4>リビング</h4>
+          <p>照明や家具の配置等、くつろぎやすい空間づくりを大切にしています。</p>
+          <a href="" class="more">more</a>        
+        </div>
+        <div class="service-point">
+          <img src="images/list-3-img.jpg" alt="キッチン">
+          <h4>キッチン</h4>
+          <p>機能性だけでなく、デザイン性にもこだわっております。</p>
+          <a href="" class="more">more</a>  
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- フロー -->
+    <section class="flowSec" id="flowArea">
+      <h2 class="section-title1">flow<span class="komoji"><supan class="sen-hidari">-</supan>&nbsp;施工の流れ&nbsp;<supan class="sen-migi">-</supan></span></h2>
+      <ol class="flow-order">
+        <li class="arrow"><div class="circle">ご相談</div><span class="arrow">▲</span></li>
+        <li class="arrow"><div class="circle">現地調査</div><span class="arrow">▲</span></li>
+        <li class="arrow"><div class="circle">お見積り</div><span class="arrow">▲</span></li>
+        <li class="arrow"><div class="circle">ご契約</div><span class="arrow">▲</span></li>
+        <li class="arrow"><div class="circle">施工</div><span class="arrow">▲</span></li>
+        <li class="arrow"><div class="circle">お引渡し</div></li>
+      </ol>
+    </section>
+
+
+
+    <!-- Q＆A -->
+    <section class="qaSec" id="qaArea">
+      <h2 class="section-title">q&a<span class="komoji"><supan class="sen-hidari">-</supan>&nbsp;よくあるご質問&nbsp;<supan class="sen-migi">-</supan></span></h2>
+      <div class="qa-1">
+        <p class="question"><span class="q">q.</span><span class="bunsyo">見積もりは無料ですか？</span></p>
+        <p class="answer"><span class="an">a.</span><span class="bunsyo">はい。お見積りは無料で承っております。ホームページよりお気軽にお問い合わせください。</span></p>  
+      </div>
+      <div class="qa-1">
+        <p class="question"><span class="q">q.</span><span class="bunsyo">普段通り生活をしながらのリフォーム工事は可能ですか？</span></p>
+        <p class="answer"><span class="an">a.</span><span class="bunsyo">はい。もちろん可能です。工事中の箇所は、何日間か使用できなくなる場合もございますのであらかじめご了承ください。大型リフォームの場合には、仮住まいもお薦めしております。</span></p>
+      </div>
+    </section>
+
+
+
+    <!-- コンタクトフォーム -->
+    <section class="contactSec" id="contactArea">
+      <h2 class="section-title1">contact<span class="komoji"><supan class="sen-hidari">-</supan>&nbsp;お問い合わせ&nbsp;<supan class="sen-migi">-</supan></span></h2>
+          <form class="contact-form" action="" method="">
+            <div class="form-group radio-group">
+              <p class="hidari">お問合せ種別<span class="hissu">必須</span></p>
+              <div class="migi">
+                <div class="migibotan_radio">
+                  <label><input type="radio" name="attend" value="資料請求">資料請求</label>
+                  <label><input type="radio" name="attend" value="ご相談">ご相談</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <p class="hidari">お名前<span class="hissu">必須</span></p>
+              <div class="migi">
+              <input type="text" name="user_name" placeholder="">
+              </div>
+            </div>
+            <div class="form-group">
+              <p class="hidari">フリガナ<span class="hissu">必須</span></p>
+              <div class="migi">
+                <input type="text" name="user_name"placeholder="">
+              </div>
+            </div>
+            <div class="form-group">
+              <p class="hidari">電話番号<span class="hissu">必須</span></p>
+              <div class="migi">
+                <input type="tel" name="user_tel" pattern="[0-9]*" inputmode="numeric" placeholder="">
+                <!-- スマホで数字キーボードを表示、数字のみ入力を許可 -->
+                <!-- <input type="text" name="user_name"> -->
+              </div>
+            </div>
+            <div class="form-group2">
+              <p class="hidari">住所<span class="hissu">必須</span></p>
+              <div class="migi">
+                〒<input type="text" name="user_name" class="jyusyo" inputmode="numeric" pattern="[0-9]*" placeholder="">
+                  <!-- ↑ 数字キーボード表示＆数字入力制限） -->
+              </div>
+            </div> 
+            <div class="form-group2">
+              <p class="hidari"></p>
+                <div class="migi">
+                  <input type="text" name="user_name" class="jyusyo2" placeholder="">
+                </div>
+            </div>
+            <div class="form-group">
+              <p class="hidari">メールアドレス<span class="hissu">必須</span></p>
+                <div class="migi">
+                  <input type="email" name="user_mail" placeholder="sample@gmail.com">
+                </div>
+            </div>
+            <div class="form-group">  
+              <p class="hidari">メールアドレス(確認用)<span class="hissu">必須</span></p>
+                <div class="migi">
+                  <input type="email" name="user_mail_confirm" required>
+                </div>
+            </div>
+            <div class="form-group sitakesu"> 
+              <p class="hidari top-align">お問い合わせ内容<span class="kuhaku"> </span></p>
+              <div class="migi">
+                <textarea name="message" lang="ja" placeholder="ご自由にご記入ください"></textarea> <!-- lang属性追加：日本語IME優先表示用 -->
+                
+                <!-- 日本語に設定しても、結局郵便番号やメアドのとこの後はまたローマ字うちになってる -->
+              
+              </div>
+            </div>              
+            <div class="submitBtn"> 
+              <button type="submit" class="submit-button">
+                <!-- type → ブラウザに「何をするボタンか」を伝える-->
+                <!-- class → CSSで「どんな見た目にするか」を指定するために使う -->
+                入力内容を確認する<span class="arrow">▲</span>
+              </button>
+              <!-- <input type="submit" value="入力内容を確認する"> -->
+            </div>
+          </form>
+          <div class="irasuto">
+          <img src="images/ki.png" alt="木">
+        </div>
+    </section>
+
+
+
+    <!-- フッター -->
+    <footer class="footer-footer">
+      <a href="#top" class="page-top"><div class="yajirusi"></div></a>
+      <p>©2023 Design House Renovations</p>
+    </footer>
+
+
+
+
+
+
+      <!-- ▼【追加】JavaScriptでハンバーガーの開閉制御 -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const hamburger = document.querySelector('.hamburger-overlay');
+      const nav = document.querySelector('.nav-overlay');
+
+      // メニュー開閉切り替え
+      hamburger.addEventListener('click', () => {
+        console.log('ハンバーガーメニューのボタンがクリックされました'); // ← ここを追加
+        hamburger.classList.toggle('active');
+        nav.classList.toggle('active');
+        const isOpen = hamburger.classList.contains('active');
+        hamburger.setAttribute('aria-expanded', isOpen);
+        nav.setAttribute('aria-hidden', !isOpen);
+
+        // 背景スクロールを防ぐ
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+  
+    // ▼▼▼リンククリック時にメニュー閉じる処理と動作確認用ログ▼▼▼
+    document.querySelectorAll('.nav-overlay__link').forEach(link => {
+      link.addEventListener('click', () => {
+        console.log('ハンバーガーメニューのリンクがクリックされました');  // ここを追加
+        hamburger.classList.remove('active');
+        nav.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', false);
+        nav.setAttribute('aria-hidden', true);
+        document.body.style.overflow = '';
+      });
+    });
+
+      
+
+      // ESCキーで閉じる
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('active')) {
+          console.log('ESCキーでメニューを閉じました'); // ← ここを追加
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+          hamburger.setAttribute('aria-expanded', false);
+          nav.setAttribute('aria-hidden', true);
+          document.body.style.overflow = '';
+        }
+      });
+    });
+  </script>
+
+
+
+  </body>
+</html>
+
+
+
+
+
+
+
+
+<!-- 6/28消えたのでうちなおし
+    <section class="contactSec" id="contactArea">
+      <h2 class="section-title">contact<span class="komoji">お問い合わせ</span></h2>
+          <form action="" method="">
+          <form class="contact-form">
+            <div class="form-group">
+              <p>お問合せ種別<span class="hissu">必須</span></p>
+              <label><input type="radio" name="attend" value="資料請求">資料請求</label>
+              <label><input type="radio" name="attend" value="ご相談">ご相談</label>
+            </div>
+            <div class="form-group">
+              <p>お名前<span class="hissu">必須</span><input type="text" name="user_name"></p>
+            </div>
+            <div class="form-group">
+              <p>フリガナ<span class="hissu">必須</span><input type="text" name="user_name"></p>
+            </div>
+            <div class="form-group">
+              <p>電話番号<span class="hissu">必須</span><input type="text" name="user_name"></p>
+            </div>
+            <div class="form-group">
+              <p>住所<span class="hissu">必須</span>〒<input type="text" name="user_name"></p>
+            </div> 
+            <div class="form-group">
+              <p><input type="text" name="user_name"></p>
+            </div>
+            <div class="form-group">
+              <p class="hidari">メールアドレス<span class="hissu">必須</span></p>
+                <div class="migi">
+                  <input type="email" name="user_mail">
+                </div>
+            </div>
+            <div class="form-group">  
+              <p class="hidari">メールアドレス(確認用)<span class="hissu">必須</span></p>
+                <div class="migi">
+                  <input type="email" name="user_mail">
+                </div>
+            </div>
+            <div class="form-group"> 
+              <p class="hidari top-align">お問い合わせ内容<span class="kuhaku"> </span></p>
+              <div class="migi">
+                <textarea name="message"></textarea>
+              </div>
+            </div>
+            <p class="submitBtn">
+              <button type="submit" class="submit-button">入力内容を確認する<div class="triangle-right"></div></button>
+            </p>
+            <!-- <p class="submitBtn"> 
+              <input type="submit" value="入力内容を確認する"></p>-->
+
+
+
+
+
+
+
+
+
+    <!-- 
+
+    カピぞうウエディングをもとに最初に打ったもの
+
+      <div class="innerWrap">
+        <div class="header-logo">Design House Renovations
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#conceptArea">コンセプト</a></li>
+            <li><a href="#serviceArea">サービス</a></li>
+            <li><a href="#sekounonagareArea">施工の流れ</a></li>
+            <li><a href="#yokuarugositumonArea">よくあるご質問</a></li>
+            <li><a href="#otoiawaseArea">お問い合わせ</a></li>
+          </ul>
+        </nav>
+      </div>
+        <img 
+          src="images/hero 2.svg" 
+          alt="Design House Renovations" width="100%" height="100%">
+    </header>
+    <main>
+      <section class="conceptSec" id="conceptArea">
+        <div class="concept">
+          <h2 class="ffJosefin">concept</h2>
+          <p><i>コンセプト</i></p>
+          <h3>家族が笑顔になれる場所</h3>
+          <p>
+            家族が集う、温かく居心地の良い空間づくりを目指して、幅広い年代の方に安心して過ごしていただける空間づくりや、お手入れ<br>
+            のしやすい素材を使用したリフォームをご提案いたします。
+          </p>
+        </div>
+      </section>
+      <section class="serviceSec" id="serviceArea">
+        <div class="service">
+          <h2 class="ffJosefin">service</h2>
+          <h4><i>サービス</i></h4>
+          <div class="layoutWrap">
+            <ul class="yokuribi">
+            <figure>
+              <img src="images/list-1-img.jpg" alt="浴室">
+              <figcaption><h3><p>浴室</p></h3><p>ご家族が一緒に入れる広めの浴槽や手<br>
+              すり等、安全性に配慮しています。</p><br>
+             <p>more</p></figcaption>
+            </figure>
+            <figure>
+              <img src="images/list-2-img.jpg" alt="リビング">
+              <figcaption><h3><p>リビング</p></h3><p>照明や家具の配置等、くつろぎやすい<br>
+              空間づくりを大切にしています。</p><br>
+             <p>more</p></figcaption></figcaption>
+            </figure>
+            <figure>
+              <img src="images/list-3-img.jpg" alt="キッチン">
+              <figcaption><h3><p>キッチン</p></h3><p>機能性だけでなく、デザイン性にもこ<br>
+              だわっております。</p><br>
+             <p>more</p></figcaption></figcaption>
+            </figure>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="sekounonagareSec" id="sekounonagareArea">
+        <div class="sekou">
+          <h2 class="ffJosefin">flow</h2>
+          <h3><i>施工の流れ</i></h3>
+          <div class="layoutWrap">
+            <ol class="ffJosefin">
+            <li>ご相談</li>
+            <li>現地調査</li>
+            <li>お見積り</li>
+            <li>ご契約</li>
+            <li>施工</li>
+            <li>お引渡し</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section class="yokuarugositumonSec" id="yokuarugositumonArea">
+        <div class="shitumon">
+          <h2 class="ffJosefin">q&a</h2>
+          <h3><i>よくあるご質問</i></h3>
+          <div class="layoutWrap">
+            <p>Q.見積もりは無料ですか？</p>
+            <p>A.はい。お見積りは無料で承っております。ホームページよりお気軽にお問合せください。</p>
+            <p></p>
+            <p>Q.普段通り生活をしながらのリフォーム工事は可能ですか？</p>
+            <p>A.はい。もちろん可能です。工事中の箇所は、何日間か使用できなくなる場合もございますのであらかじめご了承ください。大型リフォームの場合には、仮住まいもお薦めしております。</p>
+          </div>
+        </div>
+      </section>
+      <section class="otoiawaseSec" id="otoiawaseArea">
+        <div class="otoiawase">
+          <h2 class="ffJosefin">contact</h2>
+          <h3>お問い合わせ</h3>
+          <form action="" method="">
+            <p class="attendRadio">
+              <p>お問合せ種別必須</p>
+              <label><input type="radio" name="attend" value="資料請求">資料請求</label>
+              <label><input type="radio" name="attend" value="ご相談">ご相談</label>
+            </p>
+            <p>
+              お名前必須<input type="text" name="user_name">
+            </p>
+            <p>
+              フリガナ必須<input type="text" name="user_name">
+            </p>
+            <p>
+              電話番号必須<input type="text" name="user_name">
+            </p>
+            <p>
+              住所必須〒<input type="text" name="user_name">
+            </p>
+            <p><input type="text" name="user_name">
+            </p>
+            <p>
+              メールアドレス必須<input type="email" name="user_mail">
+            </p>
+            <p>
+              メールアドレス(確認用)必須<input type="email" name="user_mail">
+            </p>
+            <p>
+              お問い合わせ内容
+              <textarea name="message"></textarea>
+            </p>
+            <p class="submitBtn">
+              <input type="submit" value="入力内容を確認する" class="ffJosefin">
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="ffJosefin">
+      <p><small>©2023 Design House Renovations </small></p>
+    </footer>
+  </body>
+</html>
+ -->

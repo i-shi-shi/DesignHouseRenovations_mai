@@ -1,0 +1,196 @@
+/* ベース設定 */
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  color: #333;
+  background-color: #fff;
+  line-height: 1.8;
+  font-size: 16px;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ヘッダー */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 80px;
+  background: #fff;
+  border-bottom: 1px solid #ccc;
+}
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  font-family: "Roboto", sans-serif;
+}
+.nav-menu ul {
+  display: flex;
+  gap: 40px;
+}
+.nav-menu li {
+  list-style: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* hero */
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* section 共通 */
+section {
+  padding: 100px 80px;
+}
+.section-title {
+  font-size: 28px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  border-bottom: 2px solid #333;
+  display: inline-block;
+  margin-bottom: 40px;
+}
+.komoji {
+  display: block;
+  font-size: 14px;
+  font-family: "Noto Serif JP", serif;
+  margin-top: 5px;
+}
+.section-subtitle {
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+.selection-setumei {
+  max-width: 700px;
+}
+
+/* service */
+.service-point {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+.service-point > div {
+  width: 30%;
+}
+.service-point h4 {
+  font-size: 18px;
+  margin-top: 10px;
+}
+.service-point p {
+  font-size: 14px;
+  margin: 10px 0;
+}
+.service-point a {
+  font-size: 13px;
+  color: #333;
+  text-decoration: underline;
+}
+
+/* flow */
+.flow-order {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  padding: 0;
+}
+.flow-order li.arrow {
+  position: relative;
+  text-align: center;
+  flex: 1;
+}
+.flow-order li.arrow::before {
+  content: "▶";
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #333;
+}
+.flow-order li.arrow:last-child::before {
+  content: none;
+}
+.circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  margin: 0 auto;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Q&A */
+.q\\&a-1 {
+  margin-bottom: 40px;
+}
+.question, .answer {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+.Q {
+  font-weight: bold;
+  margin-right: 10px;
+  display: inline-block;
+}
+
+/* contact */
+.contact-form {
+  max-width: 700px;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group p {
+  margin-bottom: 8px;
+}
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  border: 1px solid #ccc;
+  padding: 8px;
+  font-size: 14px;
+}
+textarea {
+  height: 150px;
+}
+.hissu {
+  color: #fff;
+  background: #f00;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 5px;
+}
+.submitBtn input[type="submit"] {
+  background: #333;
+  color: #fff;
+  padding: 12px 24px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* footer */
+.footer-footer {
+  text-align: center;
+  padding: 40px 0;
+  background: #f5f5f5;
+  font-size: 13px;
+}
